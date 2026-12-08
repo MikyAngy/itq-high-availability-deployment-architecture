@@ -1,0 +1,57 @@
+LABORATORIO 2.1 - FUNCIONAMIENTO Y USO
+
+Qué se hizo
+Se inspeccionaron los componentes del Control Plane del clúster docker-desktop.
+Se configuró demo-deployment.yaml con la imagen pública
+mikyangy/catalog-service:1.0.0 y se desplegaron dos réplicas del servicio.
+Se revisaron los eventos, las IPs de los pods y la jerarquía de objetos.
+Se validó comunicación HTTP directa entre ambos pods por sus IPs privadas.
+
+Cómo funciona
+El API Server recibe el manifiesto. El controlador de Deployment crea un
+ReplicaSet que mantiene dos pods; el scheduler los asigna al nodo y el kubelet
+inicia sus contenedores. Cada pod tiene una IP propia en la red de Kubernetes.
+Ambas réplicas corren en el único nodo local: esto no ofrece tolerancia a la
+pérdida de ese nodo. Cada contenedor solicita 128Mi/100m y tiene límites de
+256Mi/250m de memoria/CPU, respectivamente.
+El servicio conserva Timeout, Retry, Circuit Breaker y Fallback de la unidad 1.
+SUCCESS y DEGRADED_CACHE son respuestas esperadas. /ready y /health pueden
+responder DOWN temporalmente por la simulación aleatoria del proyecto.
+El manifiesto 2.1 no define probes ni un objeto Service; el acceso desde Windows
+usa port-forward del Deployment hacia uno de sus pods, sin balancear peticiones
+entre las dos réplicas. READY 1/1 no representa una probe de salud en este YAML.
+
+Requisitos para usarlo
+Docker Desktop y su clúster Kubernetes deben estar activos.
+
+Comandos PowerShell (desde la raíz del repositorio)
+cd "C:\Users\PC\Documents\School\NineSemester\itq-high-availability-deployment-architecture\unidad-2-kubernetes\02-laboratorio"
+
+Desplegar o actualizar de nuevo (no crea réplicas adicionales):
+kubectl --context docker-desktop apply -f demo-deployment.yaml
+kubectl --context docker-desktop rollout status deployment/core-demo-quarkus --timeout=180s
+
+Consultar réplicas y direcciones:
+kubectl --context docker-desktop get deployment,replicaset,pods -l app=core-demo -o wide
+
+Acceso local (mantener la terminal abierta; si ya está activo no ejecutarlo otra vez):
+kubectl --context docker-desktop port-forward deployment/core-demo-quarkus 8080:8080 --address 127.0.0.1
+
+Probar en otra terminal o abrir las URLs en el navegador:
+curl.exe -i http://127.0.0.1:8080/v1/products
+curl.exe -i http://127.0.0.1:8080/health
+curl.exe -i http://127.0.0.1:8080/ready
+curl.exe -i http://127.0.0.1:8080/live
+
+Ver logs:
+kubectl --context docker-desktop logs -f deployment/core-demo-quarkus
+
+Probar conexión entre pods (PowerShell):
+$pods = (kubectl --context docker-desktop get pods -l app=core-demo -o json | ConvertFrom-Json).items
+kubectl --context docker-desktop exec $pods[1].metadata.name -- curl -sS -i "http://$($pods[0].status.podIP):8080/health"
+
+Detener el acceso local: Ctrl+C en la terminal de port-forward.
+Eliminar las dos réplicas cuando termines:
+kubectl --context docker-desktop delete -f demo-deployment.yaml
+
+No se generaron archivos de evidencias ni capturas para el laboratorio 2.1.
