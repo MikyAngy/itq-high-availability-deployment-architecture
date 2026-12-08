@@ -1,0 +1,56 @@
+LABORATORIO 1.3 - EVIDENCIA DE EJECUCIÓN
+Fecha: 2026-12-02, America/Mexico_City
+Rama: laboratorio-1-3
+
+CONSTRUCCIÓN Y PUBLICACIÓN
+Maven: .\mvnw.cmd -B -ntp clean package "-DskipTests" -> BUILD SUCCESS.
+Pruebas omitidas según el comando de la guía; no se afirma ejecución de pruebas unitarias.
+Docker: docker build -t mikyangy/catalog-service:1.0.0 . -> exitoso.
+Docker Hub: docker push mikyangy/catalog-service:1.0.0 -> exitoso.
+Digest: sha256:df227eb755ef9622b23b23d2d4ebf30b36370fada84dc41ab5a88627740fc435
+Repositorio público confirmado mediante API de Docker Hub: is_private=False.
+URL: https://hub.docker.com/r/mikyangy/catalog-service
+Verificación de descarga: se quitó la etiqueta local y docker pull finalizó con
+"Downloaded newer image for mikyangy/catalog-service:1.0.0".
+
+KUBERNETES
+Contexto: docker-desktop. Modo: kind. Un nodo, Kubernetes v1.34.11.
+Nodo: desktop-control-plane, estado Ready.
+Versión 1.34.11 elegida tras el fallo de 1.36.1 en el entorno cgroup v1.
+kubectl apply -f k8s/01-deployment.yaml -f k8s/02-service.yaml -> creados.
+Deployment catalog-service: READY 1/1, UP-TO-DATE 1, AVAILABLE 1.
+Pod catalog-service-7fbf6cb5b-rvlr7: Running, READY 1/1, RESTARTS 0.
+Service catalog-service: ClusterIP 10.96.149.191, puerto 8080/TCP.
+Evento Pulling: Pulling image "mikyangy/catalog-service:1.0.0".
+Evento Pulled: Successfully pulled image en 9.683s, 170552981 bytes.
+Image ID del pod coincide con el digest publicado.
+Readiness: GET /ready, cada 5s, timeout 2s, failureThreshold 2.
+Liveness: GET /live, cada 10s, timeout 2s, failureThreshold 3.
+Se observó un evento Readiness probe failed: HTTP 503, seguido de Ready=True.
+El health check del proyecto simula fallos aleatorios; no se modificó.
+Kubernetes no registra normalmente eventos de cada probe exitoso: la evidencia
+es la configuración de probes y el estado Ready=True del contenedor.
+
+ENDPOINTS MEDIANTE PORT-FORWARD LOCAL 127.0.0.1:8080
+GET /v1/products -> HTTP 200, SUCCESS, 0.187316s.
+GET /v1/products -> HTTP 200, DEGRADED_CACHE, 1.102457s.
+GET /v1/products -> HTTP 200, DEGRADED_CACHE, 1.198962s.
+GET /health -> HTTP 200, UP, 0.012070s.
+GET /ready -> HTTP 200, UP, 0.011359s.
+GET /live -> HTTP 200, UP, 0.011328s.
+Logs: Quarkus 3.38.0 inició con perfil prod en 1.575s.
+Logs: intentos 1/3, 2/3 y 3/3, latencia simulada y activación de fallback.
+
+EXPLICACIÓN TÉCNICA
+Compilé el servicio resiliente del laboratorio 1.2 con Maven y construí una
+imagen que contiene Java 25 y la aplicación Quarkus. Publiqué la etiqueta
+mikyangy/catalog-service:1.0.0 en Docker Hub y comprobé su descarga.
+Actualicé el campo image del Deployment y apliqué los manifiestos de Deployment
+y Service en el clúster local. Kubernetes descargó la imagen publicada e inició
+una réplica. Las probes consultan /ready y /live para determinar si puede recibir
+tráfico y si el contenedor permanece vivo. Verifiqué el pod Running y Ready 1/1,
+además de respuestas SUCCESS y DEGRADED_CACHE mediante port-forward. Los tres
+endpoints de salud respondieron UP durante la validación. Finalmente corresponde
+eliminar únicamente el Deployment y Service del laboratorio.
+
+Esta evidencia es textual. No se generaron capturas de pantalla.
