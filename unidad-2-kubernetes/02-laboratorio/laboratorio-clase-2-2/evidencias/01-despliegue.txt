@@ -1,0 +1,8 @@
+NAME                                     READY   STATUS    RESTARTS   AGE   IP            NODE                    NOMINATED NODE   READINESS GATES
+pod/catalog-service-7fbf6cb5b-t7b28      1/1     Running   0          80s   10.244.0.16   desktop-control-plane   <none>           <none>
+pod/inventory-service-598c496bbb-lr2z4   1/1     Running   0          79s   10.244.0.17   desktop-control-plane   <none>           <none>
+pod/inventory-service-598c496bbb-n67h6   1/1     Running   0          79s   10.244.0.18   desktop-control-plane   <none>           <none>
+
+NAME                        TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/catalog-service     ClusterIP   10.96.239.67    <none>        8080/TCP   80s   app=catalog-service
+service/inventory-service   ClusterIP   10.96.214.134   <none>        80/TCP     79s   app=inventory-service

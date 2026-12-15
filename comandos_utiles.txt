@@ -1,0 +1,14 @@
+kubectl apply -f deployment.yaml
+
+kubectl rollout status deployment/core-demo-quarkus --timeout=120s
+
+kubectl apply -f service.yaml
+
+kubectl delete -f deployment.yaml
+
+kubectl delete deployment <deployment-name>
+
+kubectl delete service <service-name>
+ 
+kubectl get all
+

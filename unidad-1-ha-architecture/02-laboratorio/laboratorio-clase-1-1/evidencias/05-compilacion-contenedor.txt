@@ -1,0 +1,97 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.evidencias
+#1 transferring dockerfile: 456B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for quay.io/quarkus/ubi9-quarkus-mandrel-builder-image:jdk-25
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/eclipse-temurin:25-jre
+#3 DONE 0.1s
+
+#4 [build 1/4] FROM quay.io/quarkus/ubi9-quarkus-mandrel-builder-image:jdk-25@sha256:29a5078c94489623ef7e554aad2cbff70a4ff872ac6d60a46f5538697ed82a30
+#4 resolve quay.io/quarkus/ubi9-quarkus-mandrel-builder-image:jdk-25@sha256:29a5078c94489623ef7e554aad2cbff70a4ff872ac6d60a46f5538697ed82a30 0.0s done
+#4 DONE 0.1s
+
+#5 [stage-1 1/3] FROM docker.io/library/eclipse-temurin:25-jre@sha256:945247f9d092703e0c6be92243ef3c51640229e23ab34d353c8dcdc73e6cd4e6
+#5 resolve docker.io/library/eclipse-temurin:25-jre@sha256:945247f9d092703e0c6be92243ef3c51640229e23ab34d353c8dcdc73e6cd4e6 0.1s done
+#5 DONE 0.1s
+
+#6 [stage-1 2/3] WORKDIR /app
+#6 CACHED
+
+#7 [internal] load build context
+#7 transferring context: 153.51kB 0.0s done
+#7 DONE 0.1s
+
+#8 [build 2/4] WORKDIR /work
+#8 CACHED
+
+#9 [build 3/4] COPY . .
+#9 DONE 0.1s
+
+#10 [build 4/4] RUN bash ./mvnw -B -ntp clean package -DskipTests
+#10 6.283 [INFO] Scanning for projects...
+#10 47.59 [INFO] 
+#10 47.59 [INFO] ----------------------< com.ecom:catalog-service >----------------------
+#10 47.59 [INFO] Building catalog-service 1.0.0
+#10 47.59 [INFO]   from pom.xml
+#10 47.59 [INFO] --------------------------------[ jar ]---------------------------------
+#10 71.70 [WARNING] The artifact io.quarkus:quarkus-junit5:jar:3.38.0 has been relocated to io.quarkus:quarkus-junit:jar:3.38.0: Update the artifactId in your project build file. Refer to https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.31 for more information.
+#10 77.91 [INFO] 
+#10 77.92 [INFO] --- clean:3.2.0:clean (default-clean) @ catalog-service ---
+#10 78.88 [INFO] 
+#10 78.88 [INFO] --- resources:3.4.0:resources (default-resources) @ catalog-service ---
+#10 81.31 [INFO] Copying 1 resource from src/main/resources to target/classes
+#10 81.34 [INFO] 
+#10 81.34 [INFO] --- quarkus:3.38.0:generate-code (default) @ catalog-service ---
+#10 89.25 [INFO] 
+#10 89.25 [INFO] --- compiler:3.13.0:compile (default-compile) @ catalog-service ---
+#10 91.83 [INFO] Recompiling the module because of changed source code.
+#10 91.84 [INFO] Compiling 2 source files with javac [debug release 25] to target/classes
+#10 93.03 [INFO] 
+#10 93.03 [INFO] --- quarkus:3.38.0:generate-code-tests (default) @ catalog-service ---
+#10 96.05 [INFO] 
+#10 96.05 [INFO] --- resources:3.4.0:testResources (default-testResources) @ catalog-service ---
+#10 96.06 [INFO] skip non existing resourceDirectory /work/src/test/resources
+#10 96.06 [INFO] 
+#10 96.06 [INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ catalog-service ---
+#10 96.07 [INFO] No sources to compile
+#10 96.07 [INFO] 
+#10 96.07 [INFO] --- surefire:3.2.5:test (default-test) @ catalog-service ---
+#10 102.5 [INFO] Tests are skipped.
+#10 102.5 [INFO] 
+#10 102.5 [INFO] --- jar:3.5.0:jar (default-jar) @ catalog-service ---
+#10 108.0 [INFO] Building jar: /work/target/catalog-service-1.0.0.jar
+#10 108.2 [INFO] 
+#10 108.2 [INFO] --- quarkus:3.38.0:build (default) @ catalog-service ---
+#10 117.8 [INFO] [io.quarkus.deployment.QuarkusAugmentor] Quarkus augmentation completed in 9502ms
+#10 117.8 [INFO] ------------------------------------------------------------------------
+#10 117.8 [INFO] BUILD SUCCESS
+#10 117.8 [INFO] ------------------------------------------------------------------------
+#10 117.8 [INFO] Total time:  01:51 min
+#10 117.8 [INFO] Finished at: 2026-12-15T02:18:06Z
+#10 117.8 [INFO] ------------------------------------------------------------------------
+#10 DONE 118.1s
+
+#11 [stage-1 3/3] COPY --from=build /work/target/quarkus-app/ ./
+#11 DONE 0.2s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 2.0s done
+#12 exporting manifest sha256:90f8dd332b23bca8358d1d6433aed06ccce143f1ea56271fdc5ebc63cb6c37d5
+#12 exporting manifest sha256:90f8dd332b23bca8358d1d6433aed06ccce143f1ea56271fdc5ebc63cb6c37d5 0.3s done
+#12 exporting config sha256:909e1f953e558f2c2ff8ea37f23b5041afcbb6d0ee08227aa1b49302996a1314
+#12 exporting config sha256:909e1f953e558f2c2ff8ea37f23b5041afcbb6d0ee08227aa1b49302996a1314 0.1s done
+#12 exporting attestation manifest sha256:75f288e01086c60f03057835b680c1d623df1a27aa001dbfcbc6e5f9a1ac9462
+#12 exporting attestation manifest sha256:75f288e01086c60f03057835b680c1d623df1a27aa001dbfcbc6e5f9a1ac9462 0.1s done
+#12 exporting manifest list sha256:8958c3987353f00f632d0964a1ad7016014389097dccf27b6424641153026720 0.0s done
+#12 naming to docker.io/library/laboratorio-evidencias-1-1:temporal
+#12 naming to docker.io/library/laboratorio-evidencias-1-1:temporal 0.0s done
+#12 unpacking to docker.io/library/laboratorio-evidencias-1-1:temporal
+#12 unpacking to docker.io/library/laboratorio-evidencias-1-1:temporal 0.6s done
+#12 DONE 3.4s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/rl6l8xu6pefr2vtp3ug7a5pxv

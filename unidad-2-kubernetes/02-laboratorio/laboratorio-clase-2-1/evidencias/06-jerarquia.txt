@@ -1,0 +1,9 @@
+NAME                                READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/core-demo-quarkus   2/2     2            2           81s
+
+NAME                                           DESIRED   CURRENT   READY   AGE
+replicaset.apps/core-demo-quarkus-69ffcf5654   2         2         2       81s
+
+NAME                                     READY   STATUS    RESTARTS   AGE
+pod/core-demo-quarkus-69ffcf5654-4czfj   1/1     Running   0          81s
+pod/core-demo-quarkus-69ffcf5654-hg4cs   1/1     Running   0          81s

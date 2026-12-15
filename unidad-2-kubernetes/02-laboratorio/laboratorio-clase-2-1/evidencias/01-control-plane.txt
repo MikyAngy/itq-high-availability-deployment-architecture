@@ -1,0 +1,10 @@
+NAME                                            READY   STATUS    RESTARTS        AGE     IP             NODE                    NOMINATED NODE   READINESS GATES
+coredns-66bc5c9577-g4wc7                        1/1     Running   5 (2d12h ago)   6d23h   10.244.0.2     desktop-control-plane   <none>           <none>
+coredns-66bc5c9577-x6j6j                        1/1     Running   5 (2d12h ago)   6d23h   10.244.0.4     desktop-control-plane   <none>           <none>
+etcd-desktop-control-plane                      1/1     Running   1 (2d12h ago)   3d9h    192.168.80.3   desktop-control-plane   <none>           <none>
+kindnet-xf4nr                                   1/1     Running   5 (2d12h ago)   6d23h   192.168.80.3   desktop-control-plane   <none>           <none>
+kube-apiserver-desktop-control-plane            1/1     Running   1 (2d12h ago)   3d9h    192.168.80.3   desktop-control-plane   <none>           <none>
+kube-controller-manager-desktop-control-plane   1/1     Running   12 (47h ago)    6d23h   192.168.80.3   desktop-control-plane   <none>           <none>
+kube-proxy-szlkl                                1/1     Running   5 (2d12h ago)   6d23h   192.168.80.3   desktop-control-plane   <none>           <none>
+kube-scheduler-desktop-control-plane            1/1     Running   10 (47h ago)    6d23h   192.168.80.3   desktop-control-plane   <none>           <none>
+metrics-server-767bf95dcc-pznjr                 1/1     Running   9 (2d12h ago)   6d21h   10.244.0.3     desktop-control-plane   <none>           <none>

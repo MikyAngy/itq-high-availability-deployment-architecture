@@ -1,0 +1,12 @@
+LAST SEEN   TYPE     REASON              OBJECT                                    MESSAGE
+78s         Normal   Scheduled           pod/core-demo-quarkus-69ffcf5654-4czfj    Successfully assigned evidencias-2-1/core-demo-quarkus-69ffcf5654-4czfj to desktop-control-plane
+78s         Normal   Scheduled           pod/core-demo-quarkus-69ffcf5654-hg4cs    Successfully assigned evidencias-2-1/core-demo-quarkus-69ffcf5654-hg4cs to desktop-control-plane
+79s         Normal   SuccessfulCreate    replicaset/core-demo-quarkus-69ffcf5654   Created pod: core-demo-quarkus-69ffcf5654-hg4cs
+79s         Normal   SuccessfulCreate    replicaset/core-demo-quarkus-69ffcf5654   Created pod: core-demo-quarkus-69ffcf5654-4czfj
+79s         Normal   ScalingReplicaSet   deployment/core-demo-quarkus              Scaled up replica set core-demo-quarkus-69ffcf5654 from 0 to 2
+77s         Normal   Pulled              pod/core-demo-quarkus-69ffcf5654-4czfj    Container image "mikyangy/catalog-service:1.0.0" already present on machine
+77s         Normal   Created             pod/core-demo-quarkus-69ffcf5654-4czfj    Created container: quarkus-app
+77s         Normal   Pulled              pod/core-demo-quarkus-69ffcf5654-hg4cs    Container image "mikyangy/catalog-service:1.0.0" already present on machine
+77s         Normal   Created             pod/core-demo-quarkus-69ffcf5654-hg4cs    Created container: quarkus-app
+76s         Normal   Started             pod/core-demo-quarkus-69ffcf5654-4czfj    Started container quarkus-app
+76s         Normal   Started             pod/core-demo-quarkus-69ffcf5654-hg4cs    Started container quarkus-app

@@ -1,0 +1,2 @@
+NAME                               READY   STATUS    RESTARTS   AGE   IP            NODE                    NOMINATED NODE   READINESS GATES
+catalog-service-5fc44f9fc8-ktgj7   1/1     Running   0          53s   10.244.0.12   desktop-control-plane   <none>           <none>

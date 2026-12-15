@@ -1,0 +1,41 @@
+2026-12-14T20:19:14.6276013-06:00 GET http://127.0.0.1:18011/health
+HTTP/1.1 200 OK
+content-type: application/json; charset=UTF-8
+cache-control: no-store
+content-length: 138
+
+{
+    "status": "UP",
+    "checks": [
+        {
+            "name": "catalog-database-check",
+            "status": "UP"
+        }
+    ]
+}
+2026-12-14T20:19:14.9472208-06:00 GET http://127.0.0.1:18011/ready
+HTTP/1.1 200 OK
+content-type: application/json; charset=UTF-8
+cache-control: no-store
+content-length: 138
+
+{
+    "status": "UP",
+    "checks": [
+        {
+            "name": "catalog-database-check",
+            "status": "UP"
+        }
+    ]
+}
+2026-12-14T20:19:15.0124543-06:00 GET http://127.0.0.1:18011/live
+HTTP/1.1 200 OK
+content-type: application/json; charset=UTF-8
+cache-control: no-store
+content-length: 45
+
+{
+    "status": "UP",
+    "checks": [
+    ]
+}

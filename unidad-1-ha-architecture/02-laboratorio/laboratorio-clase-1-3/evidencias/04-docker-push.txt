@@ -1,0 +1,51 @@
+The push refers to repository [docker.io/mikyangy/catalog-service]
+44136fa355b3: Waiting
+e3178445d990: Waiting
+7aa16eb25eec: Waiting
+a7386fa89ea9: Waiting
+44136fa355b3: Waiting
+e3178445d990: Waiting
+7aa16eb25eec: Waiting
+a7386fa89ea9: Waiting
+7aa16eb25eec: Waiting
+a7386fa89ea9: Waiting
+44136fa355b3: Waiting
+e3178445d990: Waiting
+44136fa355b3: Waiting
+e3178445d990: Waiting
+7aa16eb25eec: Waiting
+a7386fa89ea9: Waiting
+a7386fa89ea9: Waiting
+44136fa355b3: Waiting
+e3178445d990: Waiting
+7aa16eb25eec: Waiting
+a7386fa89ea9: Waiting
+44136fa355b3: Waiting
+e3178445d990: Waiting
+7aa16eb25eec: Waiting
+a7386fa89ea9: Waiting
+44136fa355b3: Waiting
+e3178445d990: Waiting
+7aa16eb25eec: Waiting
+a7386fa89ea9: Waiting
+44136fa355b3: Waiting
+e3178445d990: Waiting
+7aa16eb25eec: Waiting
+a7386fa89ea9: Waiting
+44136fa355b3: Already exists
+e3178445d990: Already exists
+7aa16eb25eec: Waiting
+2613d688feda: Waiting
+42e0ba7a2015: Waiting
+7aa16eb25eec: Layer already exists
+2613d688feda: Waiting
+42e0ba7a2015: Waiting
+a7386fa89ea9: Waiting
+8f784e67089d: Waiting
+a32f7c289de9: Waiting
+a7386fa89ea9: Layer already exists
+8f784e67089d: Layer already exists
+a32f7c289de9: Layer already exists
+2613d688feda: Layer already exists
+42e0ba7a2015: Layer already exists
+1.0.0: digest: sha256:df227eb755ef9622b23b23d2d4ebf30b36370fada84dc41ab5a88627740fc435 size: 856

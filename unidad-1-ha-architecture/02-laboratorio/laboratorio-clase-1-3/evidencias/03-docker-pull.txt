@@ -1,0 +1,4 @@
+1.0.0: Pulling from mikyangy/catalog-service
+Digest: sha256:df227eb755ef9622b23b23d2d4ebf30b36370fada84dc41ab5a88627740fc435
+Status: Image is up to date for mikyangy/catalog-service:1.0.0
+docker.io/mikyangy/catalog-service:1.0.0

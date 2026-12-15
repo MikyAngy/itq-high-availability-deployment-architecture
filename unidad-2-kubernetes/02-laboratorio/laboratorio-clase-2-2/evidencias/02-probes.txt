@@ -1,0 +1,65 @@
+Name:             inventory-service-598c496bbb-lr2z4
+Namespace:        evidencias-2-2
+Priority:         0
+Service Account:  default
+Node:             desktop-control-plane/192.168.80.3
+Start Time:       Mon, 14 Dec 2026 20:17:23 -0600
+Labels:           app=inventory-service
+                  pod-template-hash=598c496bbb
+                  version=v1.1.0
+Annotations:      <none>
+Status:           Running
+IP:               10.244.0.17
+IPs:
+  IP:           10.244.0.17
+Controlled By:  ReplicaSet/inventory-service-598c496bbb
+Containers:
+  inventory-service:
+    Container ID:   containerd://11e0b4958d771c4a70a6058ccd66085dd5326fbd004a2f9855a9e48f5f0252b1
+    Image:          mikyangy/inventory-service:1.1.0
+    Image ID:       docker.io/mikyangy/inventory-service@sha256:6d55a1aaa65c47f13f509a31e230c70fd7a5f175281bac9cf964d04aa47ccb37
+    Port:           8080/TCP (http)
+    Host Port:      0/TCP (http)
+    State:          Running
+      Started:      Mon, 14 Dec 2026 20:17:25 -0600
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     500m
+      memory:  512Mi
+    Requests:
+      cpu:        100m
+      memory:     256Mi
+    Liveness:     http-get http://:8080/health/live delay=10s timeout=2s period=10s #success=1 #failure=3
+    Readiness:    http-get http://:8080/health/ready delay=5s timeout=2s period=5s #success=1 #failure=2
+    Startup:      http-get http://:8080/health/started delay=5s timeout=2s period=3s #success=1 #failure=20
+    Environment:  <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-dnxrm (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-dnxrm:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age   From               Message
+  ----     ------     ----  ----               -------
+  Normal   Scheduled  80s   default-scheduler  Successfully assigned evidencias-2-2/inventory-service-598c496bbb-lr2z4 to desktop-control-plane
+  Normal   Pulling    79s   kubelet            spec.containers{inventory-service}: Pulling image "mikyangy/inventory-service:1.1.0"
+  Normal   Pulled     79s   kubelet            spec.containers{inventory-service}: Successfully pulled image "mikyangy/inventory-service:1.1.0" in 265ms (265ms including waiting). Image size: 169351192 bytes.
+  Normal   Created    79s   kubelet            spec.containers{inventory-service}: Created container: inventory-service
+  Normal   Started    78s   kubelet            spec.containers{inventory-service}: Started container inventory-service
+  Warning  Unhealthy  71s   kubelet            spec.containers{inventory-service}: Startup probe failed: Get "http://10.244.0.17:8080/health/started": dial tcp 10.244.0.17:8080: connect: connection refused

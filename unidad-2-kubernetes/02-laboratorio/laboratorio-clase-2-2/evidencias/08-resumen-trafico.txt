@@ -1,0 +1,12 @@
+Prueba de tráfico real: actualización 1.0.0 a 1.1.0, rollback y restauración a 1.1.0.
+Solicitudes registradas: 150
+Respuestas UP: 146
+Errores de conexión: 4
+No se afirma cero downtime: la prueba registró errores durante las transiciones.
+Fuente completa: 06-trafico-durante-update-y-rollback.txt
+
+Instantes con error:
+2026-12-15T02:19:23Z ERROR
+2026-12-15T02:19:30Z ERROR
+2026-12-15T02:19:40Z ERROR
+2026-12-15T02:21:21Z ERROR

@@ -1,0 +1,47 @@
+GET /v1/products
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
+content-length: 74
+
+{"status":"DEGRADED_CACHE","data":["Cached Product A","Cached Product B"]}
+GET /health
+HTTP/1.1 200 OK
+content-type: application/json; charset=UTF-8
+cache-control: no-store
+content-length: 138
+
+{
+    "status": "UP",
+    "checks": [
+        {
+            "name": "catalog-database-check",
+            "status": "UP"
+        }
+    ]
+}
+GET /ready
+HTTP/1.1 200 OK
+content-type: application/json; charset=UTF-8
+cache-control: no-store
+content-length: 138
+
+{
+    "status": "UP",
+    "checks": [
+        {
+            "name": "catalog-database-check",
+            "status": "UP"
+        }
+    ]
+}
+GET /live
+HTTP/1.1 200 OK
+content-type: application/json; charset=UTF-8
+cache-control: no-store
+content-length: 45
+
+{
+    "status": "UP",
+    "checks": [
+    ]
+}

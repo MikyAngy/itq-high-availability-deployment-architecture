@@ -1,0 +1,36 @@
+2026-12-14T20:18:43.2966550-06:00 Eliminación manual: inventory-service-598c496bbb-lr2z4
+pod "inventory-service-598c496bbb-lr2z4" deleted from evidencias-2-2 namespace
+Waiting for deployment "inventory-service" rollout to finish: 1 of 2 updated replicas are available...
+deployment "inventory-service" successfully rolled out
+NAME                                 READY   STATUS    RESTARTS   AGE
+inventory-service-598c496bbb-n67h6   1/1     Running   0          87s
+inventory-service-598c496bbb-vxshk   1/1     Running   0          7s
+LAST SEEN   TYPE      REASON              OBJECT                                    MESSAGE
+88s         Normal    ScalingReplicaSet   deployment/inventory-service              Scaled up replica set inventory-service-598c496bbb from 0 to 2
+88s         Normal    SuccessfulCreate    replicaset/catalog-service-7fbf6cb5b      Created pod: catalog-service-7fbf6cb5b-t7b28
+88s         Normal    ScalingReplicaSet   deployment/catalog-service                Scaled up replica set catalog-service-7fbf6cb5b from 0 to 1
+88s         Normal    Scheduled           pod/catalog-service-7fbf6cb5b-t7b28       Successfully assigned evidencias-2-2/catalog-service-7fbf6cb5b-t7b28 to desktop-control-plane
+87s         Normal    Scheduled           pod/inventory-service-598c496bbb-n67h6    Successfully assigned evidencias-2-2/inventory-service-598c496bbb-n67h6 to desktop-control-plane
+87s         Normal    Pulled              pod/catalog-service-7fbf6cb5b-t7b28       Container image "mikyangy/catalog-service:1.0.0" already present on machine
+87s         Normal    Created             pod/catalog-service-7fbf6cb5b-t7b28       Created container: catalog-service
+87s         Normal    Scheduled           pod/inventory-service-598c496bbb-lr2z4    Successfully assigned evidencias-2-2/inventory-service-598c496bbb-lr2z4 to desktop-control-plane
+87s         Normal    SuccessfulCreate    replicaset/inventory-service-598c496bbb   Created pod: inventory-service-598c496bbb-n67h6
+87s         Normal    SuccessfulCreate    replicaset/inventory-service-598c496bbb   Created pod: inventory-service-598c496bbb-lr2z4
+86s         Normal    Pulling             pod/inventory-service-598c496bbb-n67h6    Pulling image "mikyangy/inventory-service:1.1.0"
+86s         Normal    Pulled              pod/inventory-service-598c496bbb-lr2z4    Successfully pulled image "mikyangy/inventory-service:1.1.0" in 265ms (265ms including waiting). Image size: 169351192 bytes.
+86s         Normal    Started             pod/catalog-service-7fbf6cb5b-t7b28       Started container catalog-service
+86s         Normal    Created             pod/inventory-service-598c496bbb-lr2z4    Created container: inventory-service
+86s         Normal    Pulling             pod/inventory-service-598c496bbb-lr2z4    Pulling image "mikyangy/inventory-service:1.1.0"
+85s         Normal    Started             pod/inventory-service-598c496bbb-lr2z4    Started container inventory-service
+85s         Normal    Pulled              pod/inventory-service-598c496bbb-n67h6    Successfully pulled image "mikyangy/inventory-service:1.1.0" in 171ms (277ms including waiting). Image size: 169351192 bytes.
+85s         Normal    Created             pod/inventory-service-598c496bbb-n67h6    Created container: inventory-service
+85s         Normal    Started             pod/inventory-service-598c496bbb-n67h6    Started container inventory-service
+78s         Warning   Unhealthy           pod/inventory-service-598c496bbb-n67h6    Startup probe failed: Get "http://10.244.0.18:8080/health/started": dial tcp 10.244.0.18:8080: connect: connection refused
+78s         Warning   Unhealthy           pod/inventory-service-598c496bbb-lr2z4    Startup probe failed: Get "http://10.244.0.17:8080/health/started": dial tcp 10.244.0.17:8080: connect: connection refused
+7s          Normal    Scheduled           pod/inventory-service-598c496bbb-vxshk    Successfully assigned evidencias-2-2/inventory-service-598c496bbb-vxshk to desktop-control-plane
+7s          Normal    SuccessfulCreate    replicaset/inventory-service-598c496bbb   Created pod: inventory-service-598c496bbb-vxshk
+7s          Normal    Killing             pod/inventory-service-598c496bbb-lr2z4    Stopping container inventory-service
+6s          Normal    Created             pod/inventory-service-598c496bbb-vxshk    Created container: inventory-service
+6s          Normal    Started             pod/inventory-service-598c496bbb-vxshk    Started container inventory-service
+6s          Normal    Pulled              pod/inventory-service-598c496bbb-vxshk    Successfully pulled image "mikyangy/inventory-service:1.1.0" in 57ms (57ms including waiting). Image size: 169351192 bytes.
+6s          Normal    Pulling             pod/inventory-service-598c496bbb-vxshk    Pulling image "mikyangy/inventory-service:1.1.0"

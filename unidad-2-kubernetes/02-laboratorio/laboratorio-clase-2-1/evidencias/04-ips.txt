@@ -1,0 +1,3 @@
+NAME                                 IP            NODE
+core-demo-quarkus-69ffcf5654-4czfj   10.244.0.15   desktop-control-plane
+core-demo-quarkus-69ffcf5654-hg4cs   10.244.0.14   desktop-control-plane

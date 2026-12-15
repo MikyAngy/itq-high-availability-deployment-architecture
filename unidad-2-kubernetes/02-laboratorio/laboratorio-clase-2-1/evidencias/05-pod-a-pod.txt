@@ -1,0 +1,6 @@
+Origen: core-demo-quarkus-69ffcf5654-hg4cs; destino: core-demo-quarkus-69ffcf5654-4czfj (10.244.0.15)
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
+content-length: 74
+
+{"status":"DEGRADED_CACHE","data":["Cached Product A","Cached Product B"]}
